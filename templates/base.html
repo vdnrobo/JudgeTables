@@ -1,0 +1,10 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- {{ site_name }} build: 20261223-tools -->
+<title>{% block title %}{{ site_name }}{% endblock %}</title><link rel="icon" href="{% static 'site-icon.svg' %}" type="image/svg+xml">
+<link rel="preload" href="{% static 'fonts/nauryz-redkeds.ttf' %}" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="{% static 'fonts/cascadia-mono.ttf' %}" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="{% static 'minimal.css' %}?v=20261223-logo-blue"><script src="{% static 'app.js' %}?v=20261223-tools" defer></script></head>
+<body><a class="skip-link" href="#main">К содержимому</a>
+<main id="main">{% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<div class="admin-access">{% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet" type="submit">Выйти</button></form>{% else %}<a href="{% url 'login' %}">Для админов</a>{% endif %}</div></body></html>

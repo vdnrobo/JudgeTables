@@ -1,0 +1,8 @@
+asgiref==3.12.1
+Django==5.2.18
+gunicorn==23.0.0; sys_platform != 'win32'
+packaging==26.3
+psycopg==3.3.6
+psycopg-binary==3.3.6
+sqlparse==0.6.0
+tzdata==2026.5

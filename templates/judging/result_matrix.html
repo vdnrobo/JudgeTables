@@ -1,0 +1,22 @@
+{% if result_matrix.columns %}
+<div class="result-toolbar">
+  <label class="sr-only" for="result-search">Найти участника</label>
+  <input id="result-search" type="search" placeholder="Найти участника" data-result-search>
+
+</div>
+<div class="table-scroll result-matrix-scroll" tabindex="0" aria-label="Итоговые результаты">
+<table class="result-matrix" data-result-matrix>
+  <caption class="sr-only">Критерии по строкам, участники по столбцам. Результаты лучших попыток.</caption>
+  <thead><tr><th scope="col">Критерий</th>{% for column in result_matrix.columns %}<th scope="col" data-result-column="{{ forloop.counter0 }}" data-result-name="{{ column.full_name }}"><strong>{{ column.full_name }}</strong><small>{% for p in column.members %}{{ p.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</small></th>{% endfor %}</tr></thead>
+  <tbody>
+    <tr><th scope="row">Статус</th>{% for column in result_matrix.columns %}<td data-result-column="{{ forloop.counter0 }}"><span class="badge {% if column.award_status == 'winner' %}green{% elif column.award_status == 'prizewinner' %}blue{% endif %}">{{ column.award_status_label }}</span></td>{% endfor %}</tr>
+    {% for row in result_matrix.rows %}<tr><th scope="row" class="{% if row.kind == 'penalty' %}penalty-color{% endif %}">{{ row.name }}{% if row.kind == 'penalty' %}<small>Штраф</small>{% endif %}</th>{% for score in row.cells %}<td data-result-column="{{ forloop.counter0 }}" class="{% if row.kind == 'penalty' %}penalty-color{% endif %}">{% if score %}{% if row.kind == 'penalty' %}−{% endif %}{{ score.value }}{% if score.partial %}<span class="partial-mark" title="частичный зачёт" aria-label="частичный зачёт">*</span>{% endif %}{% else %}—{% endif %}</td>{% endfor %}</tr>{% endfor %}
+    <tr class="result-summary"><th scope="row">Итого баллов</th>{% for column in result_matrix.columns %}<td data-result-column="{{ forloop.counter0 }}">{{ column.total|default_if_none:'—' }}</td>{% endfor %}</tr>
+    <tr><th scope="row">Время</th>{% for column in result_matrix.columns %}<td data-result-column="{{ forloop.counter0 }}">{{ column.time }}</td>{% endfor %}</tr>
+    <tr><th scope="row">Лучшая попытка</th>{% for column in result_matrix.columns %}<td data-result-column="{{ forloop.counter0 }}">{{ column.best_number|default_if_none:'—' }}</td>{% endfor %}</tr>
+    <tr class="result-summary"><th scope="row">Место</th>{% for column in result_matrix.columns %}<td data-result-column="{{ forloop.counter0 }}"><span class="rank {% if column.rank == 1 %}first{% endif %}">{{ column.rank|default_if_none:'—' }}</span></td>{% endfor %}</tr>
+  </tbody>
+</table>
+</div>
+<p class="result-search-empty muted" hidden>Участники не найдены.</p>
+{% else %}<div class="empty-state compact"><p>Участники ещё не добавлены в таблицу.</p></div>{% endif %}

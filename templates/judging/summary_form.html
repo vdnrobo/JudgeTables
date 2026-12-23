@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<a class="back-link" href="{% url 'tools' %}">Инструменты</a><h1>Сводный зачёт</h1><form method="post" class="narrow">{% csrf_token %}{% include 'judging/form_fields.html' %}<button class="button">Сохранить</button></form>{% endblock %}

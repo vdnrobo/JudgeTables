@@ -1,0 +1,3 @@
+<div class="score-cell {% if field.criterion.kind == 'penalty' %}penalty{% endif %}">
+<input form="{{ attempt.form_id }}" aria-label="{{ field.criterion.name }}, баллы в попытке {{ attempt.number }}" name="score_{{ field.criterion.pk }}" type="text" inputmode="decimal" value="{{ field.value }}" placeholder="—" data-score-kind="{{ field.criterion.kind }}" autocomplete="off">
+</div>

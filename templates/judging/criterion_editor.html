@@ -1,0 +1,11 @@
+<div class="criterion-row criterion-editor" data-criterion-editor>
+  {% for hidden in criterion_form.hidden_fields %}{{ hidden }}{% endfor %}
+  <div class="criterion-editor-head"><span class="criterion-row-heading">Задание <b data-criterion-number>{{ forloop.counter|default:'+' }}</b></span><label class="criterion-delete">{{ criterion_form.DELETE }} Удалить</label></div>
+  <div class="field criterion-name">{{ criterion_form.name.label_tag }}{{ criterion_form.name }}{{ criterion_form.name.errors }}</div>
+  <div class="field">{{ criterion_form.kind.label_tag }}{{ criterion_form.kind }}{{ criterion_form.kind.errors }}</div>
+  <div class="field">{{ criterion_form.scoring_mode.label_tag }}{{ criterion_form.scoring_mode }}{{ criterion_form.scoring_mode.errors }}</div>
+  <div class="criterion-scoring-settings" data-mode-section="bounded"><div class="field">{{ criterion_form.score_limit.label_tag }}{{ criterion_form.score_limit }}{{ criterion_form.score_limit.errors }}</div></div>
+  <div class="criterion-scoring-settings repeat-settings" data-mode-section="repeated"><div class="field">{{ criterion_form.points_per_repeat.label_tag }}{{ criterion_form.points_per_repeat }}{{ criterion_form.points_per_repeat.errors }}</div><div class="formula-times">×</div><div class="field">{{ criterion_form.repeat_limit.label_tag }}{{ criterion_form.repeat_limit }}{{ criterion_form.repeat_limit.errors }}</div><div class="criterion-formula" data-criterion-formula>Укажите баллы и количество — максимум рассчитается автоматически.</div></div>
+  <div class="criterion-free-note" data-mode-section="free">Без ограничения баллов.</div>
+  {{ criterion_form.non_field_errors }}
+</div>

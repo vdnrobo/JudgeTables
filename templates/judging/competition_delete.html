@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="narrow"><h1>Удалить {{ competition.title }}?</h1><p>Все участники, баллы и регламент будут удалены.</p><form method="post" class="inline-actions">{% csrf_token %}<button class="button danger" type="submit">Удалить</button><a href="{% url 'competition_edit' competition.pk %}">Отмена</a></form></section>{% endblock %}

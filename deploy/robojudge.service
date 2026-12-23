@@ -1,0 +1,18 @@
+[Unit]
+Description=RoboJudge robotics competitions
+After=network.target postgresql.service
+
+[Service]
+User=robojudge
+Group=robojudge
+WorkingDirectory=/srv/robojudge/app
+EnvironmentFile=/etc/robojudge.env
+ExecStart=/srv/robojudge/app/.venv/bin/gunicorn robojudge.wsgi:application --bind 127.0.0.1:18765 --workers 2 --timeout 300 --access-logfile - --error-logfile -
+Restart=on-failure
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
