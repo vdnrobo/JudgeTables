@@ -567,27 +567,6 @@ details>summary {
   margin: 0;
 }
 
-.award-details {
-  margin-top: 8px;
-}
-
-.award-form {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-  padding: 12px 0;
-}
-
-.award-form label {
-  margin: 0;
-}
-
-.award-form select {
-  width: auto;
-  font-size: 14px;
-}
-
 .table-scroll {
   overflow: auto;
   border: 1px solid var(--line);
@@ -1002,10 +981,6 @@ main {
 }
 
 .form-footer {
-  justify-content: center;
-}
-
-.award-form {
   justify-content: center;
 }
 

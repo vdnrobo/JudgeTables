@@ -126,8 +126,11 @@ def ranking(competition):
         attempts = list(participant.attempts.all())
         valid = [a for a in attempts if a.completed and a.duration_cs is not None and all(str(c.pk) in a.values for c in criteria)]
         best = max(valid, key=lambda a: (a.total(criteria), -a.duration_cs, -a.number), default=None)
+        total = best.total(criteria) if best else None
+        award = competition.award_for(total)
         rows.append({'participant': participant, 'attempts': attempts, 'best': best,
-                     'total': best.total(criteria) if best else None, 'rank': None})
+                     'total': total, 'rank': None, 'award_status':award,
+                     'award_status_label':dict(Participant.AWARD_CHOICES)[award]})
     rows.sort(key=lambda row: (row['best'] is None, -(row['total'] or Decimal(0)), row['best'].duration_cs if row['best'] else 0, row['participant'].full_name, row['participant'].pk))
     previous_key, previous_rank = None, None
     for index, row in enumerate(rows, 1):
@@ -147,8 +150,8 @@ def result_from_row(row, criteria):
         'team_uuid':str(row['participant'].team_id) if row['participant'].team_id else None,
         'members':row['participant'].roster,
         'rank': row['rank'], 'full_name': row['participant'].full_name,
-        'award_status': row['participant'].award_status,
-        'award_status_label': row['participant'].get_award_status_display(),
+        'award_status': row['award_status'],
+        'award_status_label': row['award_status_label'],
         'total': str(row['total']) if best else None,
         'time': format_time(best.duration_cs) if best else '—',
         'best_number': best.number if best else None,

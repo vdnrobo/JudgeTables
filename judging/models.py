@@ -73,6 +73,8 @@ class Team(models.Model):
 
 
 class Competition(models.Model):
+    prize_threshold = models.DecimalField('Призёр — от баллов', max_digits=14, decimal_places=2, null=True, blank=True)
+    winner_threshold = models.DecimalField('Победитель — от баллов', max_digits=14, decimal_places=2, null=True, blank=True)
     historical_data = models.JSONField(default=dict, blank=True, editable=False)
     backup_id = models.UUIDField(unique=True, default=uuid4, editable=False)
     summary_maximum = models.DecimalField('Максимум для сводки', max_digits=14, decimal_places=2, null=True, blank=True, validators=[MinValueValidator(Decimal('0.01'))])
@@ -92,6 +94,19 @@ class Competition(models.Model):
 
     def __str__(self):
         return self.title
+
+    def clean(self):
+        super().clean()
+        if self.prize_threshold is not None and self.winner_threshold is not None and self.winner_threshold <= self.prize_threshold:
+            raise ValidationError({'winner_threshold':'Порог победителя должен быть выше порога призёра.'})
+
+    def award_for(self, total):
+        if total is not None:
+            if self.winner_threshold is not None and total >= self.winner_threshold:
+                return 'winner'
+            if self.prize_threshold is not None and total >= self.prize_threshold:
+                return 'prizewinner'
+        return 'participant'
 
 
 class Criterion(models.Model):
@@ -145,7 +160,6 @@ class Participant(models.Model):
     competition = models.ForeignKey(Competition, on_delete=models.CASCADE, related_name='participants')
     full_name = models.CharField('Фамилия и имя', max_length=200)
     in_table = models.BooleanField(default=False)
-    award_status = models.CharField('Итоговый статус', max_length=12, choices=AWARD_CHOICES, default='participant')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

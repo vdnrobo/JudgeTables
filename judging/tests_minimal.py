@@ -39,8 +39,8 @@ class MinimalWorkflowTests(TestCase):
 
     def test_nonadministrator_cannot_edit(self):
         self.client.force_login(self.visitor)
-        for name in ('scoreboard', 'competition_edit', 'participant_action', 'publish'):
-            args = [self.competition.pk, self.person.pk] if name == 'participant_action' else [self.competition.pk]
+        for name in ('scoreboard', 'competition_edit', 'publish'):
+            args = [self.competition.pk]
             self.assertEqual(self.client.post(reverse(name, args=args), {}).status_code, 403)
 
     def test_removed_interfaces_are_unavailable(self):
@@ -48,7 +48,7 @@ class MinimalWorkflowTests(TestCase):
         for path in ('/judges/', f'/competitions/{self.competition.pk}/field/', f'/competitions/{self.competition.pk}/materials/condition/', f'/competitions/{self.competition.pk}/materials/field/preview/'):
             self.assertEqual(self.client.get(path).status_code, 404)
             self.assertEqual(self.client.post(path).status_code, 404)
-        self.assertEqual(set(CompetitionForm().fields), {'title', 'date', 'kind', 'regulation', 'summary_maximum'})
+        self.assertEqual(set(CompetitionForm().fields), {'title', 'date', 'kind', 'regulation', 'summary_maximum', 'prize_threshold', 'winner_threshold'})
 
     def test_admin_and_csrf(self):
         self.client.force_login(self.admin)

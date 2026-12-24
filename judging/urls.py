@@ -19,7 +19,6 @@ urlpatterns = [
     path('competitions/<int:pk>/regulation/', views.regulation, name='regulation'),
     path('competitions/<int:pk>/edit/', views.competition_edit, name='competition_edit'),
     path('competitions/<int:pk>/delete/', views.competition_delete, name='competition_delete'),
-    path('competitions/<int:pk>/participants/<int:participant_id>/', views.participant_action, name='participant_action'),
     path('competitions/<int:pk>/participants/<int:participant_id>/delete/', views.participant_delete, name='participant_delete'),
     path('competitions/<int:pk>/scoreboard/', views.scoreboard, name='scoreboard'),
     path('competitions/<int:pk>/attempts/<int:attempt_id>/', views.attempt_save, name='attempt_save'),

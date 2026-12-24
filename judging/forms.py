@@ -7,7 +7,7 @@ from .models import Competition, Criterion, Participant, Person, Team
 class CompetitionForm(forms.ModelForm):
     class Meta:
         model = Competition
-        fields = ['title', 'date', 'kind', 'regulation', 'summary_maximum']
+        fields = ['title', 'date', 'kind', 'regulation', 'summary_maximum', 'prize_threshold', 'winner_threshold']
         help_texts = {'summary_maximum':'Необязательно: если пусто, считается по максимумам критериев начисления.'}
         widgets = {
             'date': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),

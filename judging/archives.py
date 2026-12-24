@@ -232,6 +232,12 @@ def read_archive(file):
             if data['version']==1:
                 from .backup_compat import upgrade_v1
                 data = upgrade_v1(data)
+            for comp in data['competitions']:
+                comp.setdefault('prize_threshold',None)
+                comp.setdefault('winner_threshold',None)
+                for entry in comp['participants']:
+                    if 'award_status' in entry:
+                        entry.setdefault('historical_data',{})['award_status'] = entry.pop('award_status')
             for section in ('people','teams','competitions','summaries'):
                 values = data[section]
                 if not isinstance(values,list) or len(values)>10000:

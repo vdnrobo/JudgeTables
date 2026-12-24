@@ -108,24 +108,6 @@ def competition_delete(request, pk):
     })
 
 
-@administrator_required
-@require_POST
-def participant_action(request, pk, participant_id):
-    with transaction.atomic():
-        Competition.objects.select_for_update().get(pk=pk)
-        participant = get_object_or_404(Participant.objects.select_for_update(), pk=participant_id, competition_id=pk)
-        action = request.POST.get('action')
-        if action == 'award':
-            award = request.POST.get('award_status')
-            if award not in dict(Participant.AWARD_CHOICES):
-                messages.error(request, 'Выберите итоговый статус из списка.')
-            else:
-                participant.award_status = award
-                participant.save(update_fields=['award_status'])
-                messages.success(request, 'Итоговый статус сохранён. Обновите публикацию, чтобы показать его в публичной таблице.')
-        else:
-            messages.error(request, 'Неизвестное действие.')
-    return redirect('scoreboard', pk=pk)
 
 
 @administrator_required
@@ -206,7 +188,6 @@ def scoreboard(request, pk):
         } for index, criterion in enumerate(criteria)]
     return render(request, 'judging/scoreboard.html', {
         'competition': competition, 'criteria': criteria, 'rows': rows, 'manual_form': manual_form,
-        'award_choices': Participant.AWARD_CHOICES,
         'available_participants': competition.participants.filter(in_table=False),
         'duplicates': duplicates, 'duplicate_token': duplicate_token,
     })

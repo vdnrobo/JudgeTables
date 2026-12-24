@@ -37,6 +37,8 @@ try:
             page.locator('#id_title').fill(title)
             page.locator('#id_date').fill('2026-12-23')
             page.locator('#id_kind').select_option(kind)
+            page.locator('#id_prize_threshold').fill('60')
+            page.locator('#id_winner_threshold').fill('90')
             page.locator('#id_criteria-0-name').fill('Задание')
             page.locator('#id_criteria-0-score_limit').fill(str(maximum))
             if kind=='individual':
@@ -55,6 +57,8 @@ try:
             page.wait_for_load_state('networkidle')
             page.get_by_role('button',name='Опубликовать результаты',exact=True).click()
             page.wait_for_load_state('networkidle')
+            assert page.locator('.award-status').first.inner_text() == 'Победитель'
+            assert page.locator('[name=award_status]').count() == 0
         first=create(prefix+' Личное','individual',100)
         page.locator('.participant-add>summary').click()
         assert page.locator('#id_manual-organization').count()==0
